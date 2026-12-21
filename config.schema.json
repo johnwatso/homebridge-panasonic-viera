@@ -1,0 +1,75 @@
+{
+  "pluginAlias": "VieraTV",
+  "pluginType": "platform",
+  "singular": true,
+  "strictValidation": false,
+  "headerDisplay": "TVs from 2018 on need pairing once. With the TV on, open a terminal on the Homebridge machine and run `viera-tv pair <TV's IP address>`, then type the PIN shown on the TV.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": { "title": "Name", "type": "string", "default": "Viera TV", "required": true },
+      "tvs": {
+        "title": "TVs",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "title": "Name", "type": "string", "placeholder": "Lounge TV", "description": "Leave empty to use the TV's own name." },
+            "ip": { "title": "IP address", "type": "string", "format": "ipv4", "required": true, "description": "Reserve this address for the TV in your router, so it doesn't change." },
+            "hdmiInputs": {
+              "title": "HDMI inputs",
+              "type": "array",
+              "description": "Shown in this order. Leave empty to show all four.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "number": { "title": "HDMI number", "type": "integer", "minimum": 1, "maximum": 4, "required": true },
+                  "name": { "title": "Name", "type": "string", "placeholder": "Apple TV" }
+                }
+              }
+            },
+            "apps": {
+              "title": "Apps",
+              "type": "array",
+              "description": "Names as the TV shows them, such as Netflix. Pairing lists the apps on your TV.",
+              "items": { "title": "App name", "type": "string" }
+            },
+            "tuner": { "title": "Show the TV tuner as an input", "type": "boolean", "default": false },
+            "tunerName": { "title": "Tuner name", "type": "string", "placeholder": "TV", "condition": { "functionBody": "return model.tvs[arrayIndices].tuner === true;" } },
+            "infoButton": {
+              "title": "Info button in the Control Centre remote",
+              "type": "string",
+              "default": "HOME",
+              "oneOf": [
+                { "title": "Home", "enum": ["HOME"] },
+                { "title": "Info", "enum": ["INFO"] },
+                { "title": "Menu", "enum": ["MENU"] },
+                { "title": "Option", "enum": ["SUBMENU"] },
+                { "title": "Apps", "enum": ["APPS"] }
+              ]
+            },
+            "mac": { "title": "MAC address", "type": "string", "placeholder": "Found automatically", "pattern": "^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$", "description": "Used to wake the TV. Only needed if waking fails, for example when the TV uses Wi-Fi." },
+            "refreshInterval": { "title": "Seconds between checks", "type": "integer", "minimum": 10, "maximum": 300, "default": 30, "description": "Changes arrive instantly. This check only catches what was missed." },
+            "eventPort": { "title": "Port for TV updates", "type": "integer", "minimum": 0, "maximum": 65535, "default": 0, "description": "The TV connects to Homebridge on this port. 0 picks any free port. Set one if you need a firewall rule." }
+          }
+        }
+      }
+    }
+  },
+  "layout": [
+    "name",
+    {
+      "key": "tvs",
+      "type": "array",
+      "items": [
+        "tvs[].name",
+        "tvs[].ip",
+        { "key": "tvs[].hdmiInputs", "type": "array", "items": ["tvs[].hdmiInputs[].number", "tvs[].hdmiInputs[].name"] },
+        "tvs[].apps",
+        "tvs[].tuner",
+        "tvs[].tunerName",
+        { "type": "fieldset", "title": "Advanced", "expandable": true, "expanded": false, "items": ["tvs[].infoButton", "tvs[].mac", "tvs[].refreshInterval", "tvs[].eventPort"] }
+      ]
+    }
+  ]
+}
