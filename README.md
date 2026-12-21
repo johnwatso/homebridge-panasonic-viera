@@ -41,12 +41,12 @@ Reserve the TV’s IP address in your router. On the TV, go to **Menu → Networ
 
 ### 2. Install the plugin
 
-The first npm release is in development. To try it now, run these commands from the plugin folder on the Homebridge machine, using the same npm installation as Homebridge.
+In the Homebridge UI, open **Plugins**, search for [`homebridge-viera-tv`](https://www.npmjs.com/package/homebridge-viera-tv) and choose **Install**.
+
+If you manage Homebridge with npm, install the plugin in the same environment as Homebridge.
 
 ```bash
-npm ci
-npm run build
-npm install -g "./$(npm pack --silent)"
+npm install -g homebridge-viera-tv
 ```
 
 ### 3. Pair Homebridge with the TV
@@ -141,7 +141,7 @@ The `status` and `watch` commands each use a temporary port for updates, even if
 
 ## Support
 
-If you’re trying another model or something isn’t working, please open an issue on GitHub. Include the TV model and year, your Homebridge and Node.js versions, whether the TV is on a separate VLAN and what happened when you tried the control. Leave out your PIN, Homebridge code and the contents of the `viera-tv/` folder.
+If you’re trying another model or something isn’t working, please [open an issue on GitHub](https://github.com/johnwatso/homebridge-viera-tv/issues). Include the TV model and year, your Homebridge and Node.js versions, whether the TV is on a separate VLAN and what happened when you tried the control. Leave out your PIN, Homebridge code and the contents of the `viera-tv/` folder.
 
 See the [changelog](CHANGELOG.md) for release notes.
 
