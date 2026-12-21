@@ -1,6 +1,6 @@
 {
-  "displayName": "Viera TV",
-  "name": "homebridge-viera-tv",
+  "displayName": "Panasonic Viera",
+  "name": "homebridge-panasonic-viera",
   "version": "0.1.0",
   "description": "Homebridge 2 plugin for Panasonic Viera TVs, including 2018 and later models that need PIN pairing",
   "license": "MIT",
@@ -16,11 +16,11 @@
   "author": "john",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/johnwatso/homebridge-viera-tv.git"
+    "url": "git+https://github.com/johnwatso/homebridge-panasonic-viera.git"
   },
-  "homepage": "https://github.com/johnwatso/homebridge-viera-tv#readme",
+  "homepage": "https://github.com/johnwatso/homebridge-panasonic-viera#readme",
   "bugs": {
-    "url": "https://github.com/johnwatso/homebridge-viera-tv/issues"
+    "url": "https://github.com/johnwatso/homebridge-panasonic-viera/issues"
   },
   "engines": {
     "node": "^22 || ^24",

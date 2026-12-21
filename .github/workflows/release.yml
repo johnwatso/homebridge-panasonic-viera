@@ -15,7 +15,7 @@ jobs:
       pack: true
 
   publish:
-    if: github.event_name == 'release' && github.repository == 'johnwatso/homebridge-viera-tv'
+    if: github.event_name == 'release' && github.repository == 'johnwatso/homebridge-panasonic-viera'
     needs: verify
     runs-on: ubuntu-latest
     concurrency:
@@ -41,7 +41,7 @@ jobs:
           PRERELEASE: ${{ github.event.release.prerelease }}
         shell: bash
         run: |
-          version=$(tar -xOf plugin.tgz package/package.json | jq -er 'select(.name == "homebridge-viera-tv") | .version')
+          version=$(tar -xOf plugin.tgz package/package.json | jq -er 'select(.name == "homebridge-panasonic-viera") | .version')
           if [[ "$RELEASE_TAG" != "v$version" ]]; then
             echo "::error::Expected release tag v$version for this package."
             exit 1
